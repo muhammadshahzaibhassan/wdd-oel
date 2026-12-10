@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Registration | PixelCraft Centre</title>
+  <link rel="icon" href="images/favicon.png" type="image/png">
+  <link rel="stylesheet" href="css/dept.css">
+</head>
+<body>
+  <header>
+    <hgroup>
+      <h1>PixelCraft Computing &amp; Design Centre</h1>
+      <p>Learn to code, design and create</p>
+    </hgroup>
+  </header>
+  <nav aria-label="Main">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="faculty.html">Faculty</a></li>
+      <li><a href="news.html">News</a></li>
+      <li><a href="timetable.html">Timetable</a></li>
+      <li><a href="registration.html" aria-current="page">Register</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="login.html">Log in</a></li>
+    </ul>
+  </nav>
+  <main>
+    <h2>Student registration</h2>
+    <p class="intro">Fields marked * are required.</p>
+    <form action="received.html" method="post" enctype="multipart/form-data">
+      <input type="hidden" name="term" value="spring-2027">
+      <fieldset>
+        <legend>Personal details</legend>
+        <p><label for="fullname">Full name *</label><br>
+          <input type="text" id="fullname" name="fullname" required minlength="3" maxlength="40" autocomplete="name"></p>
+        <p><label for="email">Email *</label><br>
+          <input type="email" id="email" name="email" required autocomplete="email"></p>
+        <p><label for="phone">Phone (11 digits) *</label><br>
+          <input type="tel" id="phone" name="phone" required pattern="[0-9]{11}" autocomplete="tel"></p>
+        <p><label for="dob">Date of birth *</label><br>
+          <input type="date" id="dob" name="dob" required min="1980-01-01" max="2010-12-31"></p>
+      </fieldset>
+      <fieldset>
+        <legend>Course</legend>
+        <p><label for="course">Course *</label><br>
+          <select id="course" name="course" required>
+            <option value="">Choose a course</option>
+            <option value="web">Web Design</option>
+            <option value="graphic">Graphic Design</option>
+            <option value="photo">Photography</option>
+          </select></p>
+        <p><label for="semester">Current semester (1&ndash;8) *</label><br>
+          <input type="number" id="semester" name="semester" required min="1" max="8"></p>
+      </fieldset>
+      <fieldset>
+        <legend>Preferred shift *</legend>
+        <p>
+          <input type="radio" id="shift-morning" name="shift" value="morning" required>
+          <label for="shift-morning">Morning</label>
+          <input type="radio" id="shift-evening" name="shift" value="evening">
+          <label for="shift-evening">Evening</label>
+        </p>
+      </fieldset>
+      <fieldset>
+        <legend>Interests and photo</legend>
+        <p>
+          <input type="checkbox" id="int-code" name="interest" value="coding">
+          <label for="int-code">Coding</label>
+          <input type="checkbox" id="int-design" name="interest" value="design">
+          <label for="int-design">Design</label>
+        </p>
+        <p><label for="photo">Passport photo (JPG or PNG) *</label><br>
+          <input type="file" id="photo" name="photo" accept="image/jpeg,image/png" required></p>
+      </fieldset>
+      <p><input type="submit" value="Submit registration"></p>
+    </form>
+  </main>
+  <footer>
+    <p>&copy; 2026 PixelCraft Centre. Built by Muhammad&nbsp;Shahzaib.</p>
+    <p><a href="mailto:info@example.com">info@example.com</a> &ndash; <a href="https://www.w3.org/">World Wide Web Consortium</a></p>
+  </footer>
+</body>
+</html>

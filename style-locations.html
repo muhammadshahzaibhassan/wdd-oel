@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Style locations | PixelCraft Centre</title>
+  <link rel="icon" href="images/favicon.png" type="image/png">
+  <style>
+    /* Embedded block, used only on this demonstration page */
+    .stage1, .stage2, .stage3 { color: purple; }
+  </style>
+  <link rel="stylesheet" href="css/dept.css">
+</head>
+<body>
+  <header>
+    <hgroup>
+      <h1>PixelCraft Computing &amp; Design Centre</h1>
+      <p>Learn to code, design and create</p>
+    </hgroup>
+  </header>
+  <nav aria-label="Main">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="faculty.html">Faculty</a></li>
+      <li><a href="news.html">News</a></li>
+      <li><a href="timetable.html">Timetable</a></li>
+      <li><a href="registration.html">Register</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="login.html">Log in</a></li>
+    </ul>
+  </nav>
+  <main>
+    <h2>Three style locations</h2>
+    <p class="intro">The same heading is shown after each stage is added.</p>
+
+    <h2 class="stage1">Sample heading</h2>
+    <p>Stage 1: only the embedded block targets this class, so <strong>purple</strong> wins. A class (0,1,0) beats the external h2 rule (0,0,1).</p>
+
+    <h2 class="stage2">Sample heading</h2>
+    <p>Stage 2: the external file adds a rule with the same specificity (0,1,0). <strong>Green</strong> wins because the stylesheet link comes after the embedded block.</p>
+
+    <h2 class="stage3" style="color: #b03a2e;">Sample heading</h2>
+    <p>Stage 3: an inline style attribute is added. <strong>Red</strong> wins because inline declarations override embedded and external rules without !important.</p>
+  </main>
+  <footer>
+    <p>&copy; 2026 PixelCraft Centre. Built by Muhammad&nbsp;Shahzaib.</p>
+    <p><a href="mailto:info@example.com">info@example.com</a> &ndash; <a href="https://www.w3.org/">World Wide Web Consortium</a></p>
+  </footer>
+</body>
+</html>

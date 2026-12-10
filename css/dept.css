@@ -1,0 +1,107 @@
+/* PixelCraft Centre - shared stylesheet */
+
+/* 1. Inheritance: children take the font and colour set on body */
+body {
+  font-family: Verdana, Arial, sans-serif;
+  font-size: 16px;
+  color: #1d2d44;
+  background-color: rgb(250, 247, 242);
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 1em;
+}
+
+/* 2. Element and grouping selectors: consistent headings */
+h1, h2, h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.25;
+}
+h1 { font-size: 1.7em; margin: 0; }
+h2 { font-size: 1.35em; color: #1f6f68; }
+h3 { font-size: 1.1em; margin-bottom: 4px; }
+
+/* 3. Child selector: only the site header and footer, not article ones */
+body > header {
+  background-color: #1d2d44;
+  color: white;
+  text-align: center;
+  padding: 20px 1em;
+}
+body > footer {
+  border-top: 3px solid #1f6f68;
+  text-align: center;
+  font-size: 0.85em;
+  margin-top: 2em;
+}
+
+/* 4. General links, written in link-visited-hover-focus-active order */
+a:link { color: #1f6f68; }
+a:visited { color: rgb(110, 70, 130); }
+a:hover { color: #a85a12; }
+a:focus { border: 2px solid #a85a12; }
+a:active { color: red; }
+
+/* 5. Attribute selectors: mark email and outside links */
+a[href^="mailto:"] { font-style: italic; }
+a[href^="http"]::after { content: " (external)"; font-size: 0.8em; }
+
+/* 6. Navigation: descendant selectors */
+nav { background-color: #e3efec; text-align: center; padding: 4px; }
+nav ul { margin: 0; padding: 0; }
+nav li { display: inline-block; margin: 4px 2px; }
+nav li:first-child a { font-weight: bold; }
+nav a { display: inline-block; padding: 6px 10px; border: 2px solid transparent; text-decoration: none; }
+nav a:link, nav a:visited { color: #1d2d44; }
+nav a:hover { background-color: white; }
+nav a:focus { border: 2px solid #a85a12; }
+nav a:active { background-color: rgb(212, 140, 60); }
+/* current page: ties with "nav a:link" and wins because it comes later */
+nav a[aria-current="page"] { background-color: #1d2d44; color: white; }
+
+/* 7. Footer links follow the colour of their paragraph (deliberate override) */
+footer a:link, footer a:visited { color: inherit; }
+
+/* 8. Sibling selectors */
+h2 ~ p { line-height: 1.6; }
+h3 + p { margin-top: 0; color: #4a5568; }
+
+/* 9. Class and id selectors */
+.intro { font-size: 1.1em; line-height: 1.5; }
+#notice {
+  background-color: #fdf0dc;
+  border: 1px solid #d48c3c;
+  border-left: 6px solid #d48c3c;
+  padding: 0 16px;
+  margin: 1em 0;
+}
+
+/* 10. Pseudo-element: marker before each news and faculty name */
+article h3::before { content: "\25C6  "; color: #d48c3c; }
+
+/* 11. Articles, aside, figures and images */
+article, aside {
+  background-color: white;
+  border: 1px solid #d9d3c7;
+  padding: 8px 16px;
+  margin: 1em 0;
+}
+figure { margin: 1em 0; }
+figcaption { font-size: 0.85em; margin-top: 4px; }
+img { max-width: 100%; height: auto; }
+
+/* 12. Timetable */
+table { width: 100%; border-collapse: collapse; background-color: white; font-size: 0.85em; }
+caption { font-weight: bold; padding: 8px; }
+th, td { border: 1px solid #8a8f98; padding: 8px 3px; text-align: center; }
+thead th { background-color: #1d2d44; color: white; }
+tbody tr:nth-child(odd) { background-color: #e3efec; }
+tfoot { font-style: italic; }
+
+/* 13. Forms */
+fieldset { border: 1px solid #1f6f68; margin: 0 0 1em; padding: 4px 16px; }
+legend { font-weight: bold; padding: 0 6px; }
+input, select, textarea { font-family: inherit; font-size: 1em; padding: 6px; max-width: 95%; }
+input:focus, select:focus, textarea:focus { border: 2px solid #a85a12; }
+
+/* 14. Style-location demo: external rule for stages 2 and 3 */
+.stage2, .stage3 { color: green; }
